@@ -1,0 +1,132 @@
+.editor {
+  width: min(100%, 1000px);
+  margin: auto;
+  padding: 48px 20px 96px;
+  font: 440 16px/1.5 var(--font-body);
+  color: #f4f7fa;
+}
+.editor :is(form, section, aside) {
+  background: #101923f5;
+  border: 1px solid #ffffff24;
+  border-radius: 20px;
+  padding: 24px;
+}
+.editor form {
+  max-width: 520px;
+  margin: 32px auto;
+}
+.editor h1 {
+  font: 400 clamp(44px, 7vw, 72px)/1.1 var(--font-display);
+  margin: 16px 0;
+}
+.editor h2 {
+  font-size: 24px;
+  margin-top: 24px;
+  text-transform: capitalize;
+}
+.editor form h2 {
+  margin-top: 0;
+}
+.editor p {
+  color: #ced6df;
+  margin: 16px 0;
+}
+.editor a {
+  color: #bce6ed;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.editor hr {
+  border-color: #ffffff30;
+  margin: 24px 0;
+}
+.editor label {
+  display: block;
+  margin: 16px 0;
+  color: #ced6df;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.editor :is(input, textarea, button, select) {
+  border: 1px solid #ffffff30;
+  background: #222e39;
+  color: white;
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.editor :is(input, textarea, label select) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.editor button {
+  cursor: pointer;
+}
+.editor button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.editor button:enabled:hover {
+  border-color: white;
+}
+.editor :is(.primary, [aria-pressed="true"]) {
+  background: #d4ede9;
+  color: #12252b;
+}
+.editor [role="status"]:not(:empty) {
+  position: sticky;
+  top: 8px;
+  background: #203641;
+  padding: 12px;
+  border-radius: 12px;
+  z-index: 2;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.row strong {
+  margin-right: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.grid aside {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+}
+.grid aside button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+.pair label {
+  margin: 8px 0;
+}
+@media (max-width: 720px) {
+  .grid,
+  .pair {
+    display: block;
+  }
+  .grid aside {
+    max-height: 180px;
+    overflow: auto;
+    margin-bottom: 12px;
+  }
+  .editor :is(form, section) {
+    padding: 16px;
+  }
+}
