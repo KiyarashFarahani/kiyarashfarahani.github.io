@@ -1,0 +1,37 @@
+.composition {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+.window {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2cqw;
+  aspect-ratio: 1440 / 940;
+  background: #101113;
+  box-shadow: 0 1px 2px #1114, 0 2cqw 4cqw -1cqw #11182766;
+}
+.window:first-child {
+  left: 4%;
+  top: 17%;
+  width: 63%;
+  transform: rotate(-5deg);
+}
+.window:nth-child(2) {
+  width: 39%;
+  top: 7%;
+  right: 4%;
+  transform: rotate(5deg);
+}
+.window:last-child {
+  width: 40%;
+  bottom: 6%;
+  right: 4%;
+  transform: rotate(2deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .window { transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+  :global(.group):is(:hover, :focus-visible) .window:first-child { translate: -2% 2%; }
+  :global(.group):is(:hover, :focus-visible) .window:nth-child(2) { translate: 3% -5%; }
+  :global(.group):is(:hover, :focus-visible) .window:last-child { translate: 4% 3%; }
+}

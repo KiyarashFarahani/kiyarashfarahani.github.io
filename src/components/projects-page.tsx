@@ -1,120 +1,219 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ExternalLink, Star, GitBranch } from "lucide-react";
+import { IPhone } from "./iphone";
+import "./project-cards.css";
+import styles from "./web-preview.module.css";
+import { useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Link from "./route-link";
+import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
-import BlurText from "./BlurText";
-import socialPreviewsRaw from "@/data/social-previews.json";
+import { cards, labels, type Work } from "@/data/work";
 
-const socialPreviews: Record<string, string> = socialPreviewsRaw;
-
-interface Repo {
-  name: string;
-  description: string | null;
-  stargazers_count: number;
-  language: string | null;
-  topics: string[];
-  homepage: string | null;
-  html_url: string;
-  forks_count: number;
-  archived: boolean;
+export function Artwork({
+  item,
+  hero = false,
+}: {
+  item: Work;
+  hero?: boolean;
+}) {
+  const preview = (index: number) =>
+    (!hero && item.images[index].thumb) || item.images[index].src;
+  return (
+    <div
+      aria-hidden={!hero}
+      role={hero ? "img" : undefined}
+      aria-label={hero ? item.images[0].alt : undefined}
+      data-hero={hero || undefined}
+      className="artwork"
+      data-project={item.slug}
+      data-full={item.images[0].src}
+      style={{ backgroundColor: item.color }}
+      dir="ltr"
+    >
+      {item.webPreview ? (
+        <div className={styles.composition}>
+          {item.screens.slice(0, hero ? 1 : 3).map((_, i) => (
+            <div className={styles.window} key={i}>
+              <Image
+                loading={hero ? "eager" : "lazy"}
+                src={preview(i)}
+                alt=""
+                fill
+                unoptimized
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      ) : item.layout === "othello" ? (
+        <svg
+          viewBox="0 0 320 320"
+          className="absolute inset-0 m-auto h-4/5 rounded-xl shadow-xl"
+        >
+          <defs>
+            <pattern
+              id="cells"
+              width="40"
+              height="40"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect
+                width="40"
+                height="40"
+                fill="#126348"
+                stroke="#092e2a"
+                strokeWidth="2"
+              />
+            </pattern>
+          </defs>
+          <rect width="320" height="320" fill="url(#cells)" />
+          {[140, 180].flatMap((x) =>
+            [140, 180].map((y) => (
+              <circle
+                key={x + "-" + y}
+                cx={x}
+                cy={y}
+                r={17}
+                fill={x === y ? "#fff" : "#10171b"}
+              />
+            )),
+          )}
+        </svg>
+      ) : item.layout === "mono" || item.layout === "weather" ? (
+        <>
+          <IPhone app={item.layout} index={0} src={preview(0)} />
+          {!hero && <IPhone app={item.layout} index={1} src={preview(1)} />}
+        </>
+      ) : (
+        <>
+          <div className="still">
+            <Image
+              loading={hero ? "eager" : "lazy"}
+              src={preview(0)}
+              alt=""
+              fill
+              unoptimized
+              className="object-contain"
+            />
+          </div>
+          {item.slug === "artist" && !hero && (
+            <IPhone app="artist" index={0} src="/thumbs/artist-mobile.webp" />
+          )}
+        </>
+      )}
+    </div>
+  );
 }
 
-const REPOS_TO_SHOW = ["WeatherApp","AP-Flutter-Project","sudoku","MasterMind","OmegaRay-legacy","Notes50"];
-const TITLE_OVERRIDES: Record<string, string> = { "OmegaRay-legacy": "OmegaRay", "AP-Flutter-Project": "Mono Music Player" };
+export function GitHubStars({ count }: { count: number }) {
+  const { locale } = useLocale();
+  if (!count) return null;
+  const number = count.toLocaleString(locale);
+  return (
+    <span className="text-white/70">
+      {locale === "fa"
+        ? number + " ستاره در گیت‌هاب"
+        : locale === "ja"
+          ? "GitHub スター " + number
+          : number + (count === 1 ? " GitHub star" : " GitHub stars")}
+    </span>
+  );
+}
 
-export function ProjectsPage() {
+export function SelectedProjects() {
+  return <ProjectsPage group={useSearchParams().get("group") ?? undefined} />;
+}
+
+export function ProjectsPage({ group }: { group?: string }) {
   const { dict, locale } = useLocale();
-  const [repos, setRepos] = useState<Repo[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [phase, setPhase] = useState(0);
-
-  useEffect(() => {
-    queueMicrotask(() => setPhase(0));
-  }, [locale]);
-
-  useEffect(() => {
-    fetch("https://api.github.com/users/KiyarashFarahani/repos?per_page=100&sort=updated", { cache: "force-cache" })
-      .then((res) => res.json())
-      .then((data: Repo[]) => {
-        const filtered = data.filter((r) => REPOS_TO_SHOW.includes(r.name));
-        filtered.sort((a, b) => b.stargazers_count - a.stargazers_count);
-        setRepos(filtered);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
+  const selected = group === "other" ? "other" : "web";
+  const visible = cards.filter((item) => item.group === selected);
 
   return (
-    <section className="relative z-10 min-h-screen px-6 pt-32 pb-20 max-w-7xl mx-auto">
-      <BlurText key={`${locale}-proj-title`} text={dict.projects.title} delay={90} animateBy="words" direction="top" active={phase >= 0} onAnimationComplete={() => setPhase((p) => (p === 0 ? 1 : p))} className={`blur-heading text-5xl sm:text-7xl md:text-8xl ${locale === "fa" ? "mb-8 sm:mb-10" : "mb-4"}`} />
-      <BlurText key={`${locale}-proj-sub`} text={dict.projects.subtitle} delay={30} animateBy="words" direction="top" active={phase >= 1} onAnimationComplete={() => setPhase((p) => (p === 1 ? 2 : p))} className="text-muted-foreground text-lg max-w-2xl mb-14" />
-
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="frosted-glass rounded-2xl h-72 animate-pulse" />
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {repos.map((repo, i) => (
-            <motion.a
-              key={repo.name}
-              href={repo.homepage || repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 24 }}
-              animate={phase >= 2 ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.45, delay: phase >= 2 ? i * 0.06 : 0, ease: "easeOut" }}
-              className="group frosted-glass rounded-2xl overflow-hidden flex flex-col"
+    <section className="project-index intro w-full max-w-6xl mx-auto px-5 sm:px-10 pt-28 sm:pt-36 pb-24">
+      <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
+        <h1 className="blur-heading text-6xl sm:text-8xl">
+          {dict.projects.title}
+        </h1>
+        <div className="flex gap-1 p-1 rounded-full bg-black/40 sm:mb-2">
+          {(["web", "other"] as const).map((value) => (
+            <Link
+              key={value}
+              scroll={false}
+              href={value === "web" ? "/projects" : "/projects?group=other"}
+              aria-current={selected === value ? "true" : undefined}
+              className="rounded-full px-5 py-3 text-sm hover:bg-white/10 aria-current:bg-white aria-current:text-black transition-colors"
             >
-              <div className="relative h-44 overflow-hidden bg-muted">
-                <img
-                  src={socialPreviews[repo.name] || `https://opengraph.githubassets.com/1/KiyarashFarahani/${repo.name}`}
-                  alt={repo.name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
-                />
-                <div className="shimmer-overlay" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                {repo.homepage && (
-                  <div className="absolute top-3 right-3 frosted-glass rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ExternalLink size={14} />
-                  </div>
-                )}
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <div dir="ltr">
-                  <BlurText text={TITLE_OVERRIDES[repo.name] || repo.name} delay={60} animateBy="words" direction="top" className="blur-heading text-xl mb-2" threshold={0.1} stepDuration={0.3} />
-                </div>
-                <div dir="ltr" className="flex-1 mb-4">
-                  <BlurText text={repo.description || dict.projects.noDescription} delay={22} animateBy="words" direction="top" className="text-muted-foreground text-sm leading-relaxed" threshold={0.1} stepDuration={0.3} />
-                </div>
-                <div dir="ltr" className="flex items-center gap-4 text-xs text-muted-foreground">
-                  {repo.language && (
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-foreground/70" />
-                      {repo.language}
-                    </span>
-                  )}
-                  <span className="flex items-center gap-1"><Star size={12} />{repo.stargazers_count}</span>
-                  <span className="flex items-center gap-1"><GitBranch size={12} />{repo.forks_count}</span>
-                  {repo.archived && <span className="text-yellow-500/80 font-medium">{dict.projects.archived}</span>}
-                </div>
-                {repo.topics.length > 0 && (
-                  <div dir="ltr" className="flex flex-wrap gap-1.5 mt-3">
-                    {repo.topics.slice(0, 4).map((t) => (
-                      <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-muted-foreground">{t}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </motion.a>
+              {dict.projects[value]}
+            </Link>
           ))}
         </div>
-      )}
+      </div>
+      <div className="grid md:grid-cols-2 gap-5 sm:gap-6" key={selected}>
+        {visible.map((item, index) => {
+          const content = (
+            <>
+              <Artwork item={item} />
+              <div className="project-caption">
+                <div>
+                  <h2
+                    dir="ltr"
+                    className="blur-heading leading-tight text-balance"
+                  >
+                    {item.title}
+                  </h2>
+                  <p className="text-sm text-white/75 mt-1 text-pretty">
+                    {item[locale][0]}
+                  </p>
+                </div>
+                {item.status === "soon" ? (
+                  <span className="shrink-0 rounded-full bg-white/10 px-3 py-1 text-xs">
+                    {labels[locale].comingSoon}
+                  </span>
+                ) : (
+                  <span className="project-arrow">
+                    <ArrowUpRight size={20} />
+                  </span>
+                )}
+              </div>
+              <p className="project-tech">
+                <bdi dir="ltr">
+                  {Array.from(
+                    new Set([item.language, ...item.stack].filter(Boolean)),
+                  )
+                    .slice(0, 3)
+                    .join(" · ")}
+                </bdi>
+                {item.repo && (
+                  <GitHubStars count={item.repo.stargazers_count} />
+                )}
+              </p>
+            </>
+          );
+          return (
+            <article
+              className="work-tile"
+              key={item.slug}
+              style={{
+                ...item.palette,
+                animationDelay: 160 + 80 * Math.min(index, 3) + "ms",
+              }}
+            >
+              {item.status === "soon" ? (
+                <div className="tile-body">{content}</div>
+              ) : (
+                <Link
+                  className="group tile-body"
+                  href={`/projects/${item.slug}`}
+                >
+                  {content}
+                </Link>
+              )}
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

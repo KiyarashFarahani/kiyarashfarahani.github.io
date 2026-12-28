@@ -1,0 +1,84 @@
+.work-tile {
+  position: relative;
+  min-width: 0;
+  padding: 8px 8px 0;
+  border-radius: 1.75rem;
+  background: linear-gradient(155deg, #ffffff12, #ffffff05), #0c0d16d9;
+  box-shadow: inset 0 0 0 1px #ffffff20;
+  transition: box-shadow .25s ease;
+}
+.work-tile:hover, .work-tile:focus-within {
+  box-shadow: inset 0 0 0 1px #ffffff55, 0 16px 40px #0003;
+}
+.tile-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 1.25rem;
+}
+.tile-body .artwork { aspect-ratio: 1.52; border-radius: 1.25rem; }
+.project-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 16px 16px 20px;
+}
+.project-caption h2 { font-size: clamp(1.95rem, 8vw, 2.65rem); }
+.project-tech {
+  flex-wrap: wrap;
+  margin: auto 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 12px;
+  border-top: 1px solid #ffffff1a;
+  color: #ffffffb3;
+  font-size: .75rem;
+  line-height: 1rem;
+}
+.project-tech span { flex-shrink: 0; }
+.project-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #ffffff38;
+  background: #ffffff0a;
+  height: 40px;
+  transition: background-color .25s, color .25s;
+}
+.project-arrow { width: 40px; flex: none; }
+.work-tile > a:is(:hover, :focus-visible) .project-arrow { background: white; color: black; }
+.work-tile :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .work-tile:nth-child(-n+2) { animation: arrive .36s ease-out backwards; }
+
+}
+
+[data-project="artist"] .still {
+  inset: auto;
+  width: 75%;
+  aspect-ratio: 1440/940;
+  left: 5%;
+  top: 13%;
+  transform: rotate(-4deg);
+}
+.project-arrow {
+  color: var(--accent);
+  border-color: color-mix(in srgb,var(--accent) 32%, transparent);
+  background: color-mix(in srgb,var(--accent) 8%, transparent);
+}
+.work-tile > a:is(:hover, :focus-visible) .project-arrow {
+  background: var(--accent);
+  color: #0c0d16;
+}
+.project-page :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-zoom-in, dialog button),
+.project-summary a:not(:first-child) svg {color:var(--accent)}
+.project-summary a:first-child svg {color:var(--project)}
+.project-summary li {
+  background-color:color-mix(in srgb,var(--accent) 8%, transparent);
+  --tw-ring-color:color-mix(in srgb,var(--accent) 18%, transparent);
+}
+.project-page > a:hover {color:var(--accent)}

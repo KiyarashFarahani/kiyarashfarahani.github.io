@@ -1,0 +1,43 @@
+.device {
+  position: absolute;
+  filter: drop-shadow(0 16px 18px #13193450);
+}
+.device {
+  height: 85%;
+  width: auto;
+  top: 9%;
+  left: 18%;
+  transform: rotate(-8deg);
+}
+.device + .device {
+  left: 52%;
+  top: 6%;
+  transform: rotate(7deg);
+}
+[data-project="weather"] .device:first-child {
+  transform: rotate(6deg);
+  top: 5%;
+}
+[data-project="weather"] .device + .device {
+  transform: rotate(6deg);
+  top: 10%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device { transition: translate .45s ease; }
+  :global(.group):is(:hover, :focus-visible) .device { translate: 0 -3%; }
+  :global(.group):is(:hover, :focus-visible) .device + .device { translate: 0 2%; }
+}
+[data-project][data-hero] .device:only-child {
+  height: 100%;
+  inset: 0;
+  margin: auto;
+  transform: none;
+}
+[data-project="artist"] .device {
+  height: 83%;
+  left: auto;
+  right: 6%;
+  top: 10%;
+  transform: rotate(5deg);
+}
