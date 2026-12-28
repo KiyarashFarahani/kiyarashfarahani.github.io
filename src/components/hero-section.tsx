@@ -25,12 +25,12 @@ export function HeroSection() {
         </p>
         <div className="home-actions flex flex-wrap items-center justify-center gap-3 mt-10">
           <Link href="/projects"
-            className="frosted-glass rounded-full px-7 py-3 text-sm font-medium text-foreground motion-safe:hover:scale-[1.03] motion-safe:active:scale-[.96] transition-transform cursor-pointer"
+            className="rounded-full bg-white text-black px-7 py-3 text-sm font-medium motion-safe:hover:scale-[1.03] motion-safe:active:scale-[.96] transition-transform cursor-pointer"
           >
             {dict.hero.cta}
           </Link>
           <Link href="/reach"
-            className="rounded-full bg-white text-black px-7 py-3 text-sm font-medium motion-safe:hover:scale-[1.03] motion-safe:active:scale-[.96] transition-transform cursor-pointer"
+            className="frosted-glass rounded-full px-7 py-3 text-sm font-medium text-foreground motion-safe:hover:scale-[1.03] motion-safe:active:scale-[.96] transition-transform cursor-pointer"
           >
             {dict.hero.ctaContact}
           </Link>
