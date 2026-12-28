@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProgressiveImage as Image } from "./progressive-image";
 import Link from "./route-link";
 import { ArrowUpRight, Smartphone, Layers, Monitor, PenTool } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";

@@ -227,3 +227,21 @@ html[lang="ja"] main h1.hero-name {
 }
 [data-routing] header { view-transition-name: navigation; }
 ::view-transition-group(navigation) { z-index: 3; }
+
+.image-skeleton {
+  background: linear-gradient(105deg, #414145 35%, #737378 50%, #414145 65%) 100% 0 / 300% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-skeleton { animation: shimmer 1.6s linear infinite; }
+  .screen-shimmer { animation: sweep-screen 1.6s linear infinite; }
+}
+
+@keyframes shimmer {
+  to { background-position: 0 0; }
+}
+
+@keyframes sweep-screen {
+  from { transform: translateX(-220px); }
+  to { transform: translateX(440px); }
+}

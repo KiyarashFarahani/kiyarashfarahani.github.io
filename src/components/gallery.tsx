@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import Image from "next/image";
+import { ProgressiveImage as Image } from "./progressive-image";
 import { ArrowLeft, ArrowRight, X, ZoomIn } from "lucide-react";
 import { labels, type Work } from "@/data/work";
 import { useLocale } from "@/lib/locale-context";

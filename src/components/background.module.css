@@ -7,17 +7,20 @@
 }
 
 /* One texture for both the opening and the ambient drift. */
-.tide::before {
+.texture {
   content: "";
   position: absolute;
   inset: -4% -7%;
-  background: url("/tide.webp") center / 100% 100% no-repeat;
+  background-size: 100% 100%;
+}
+.texture img {
+  width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tide::before { animation: drift 48s ease-in-out infinite alternate; }
+  .texture { animation: drift 48s ease-in-out infinite alternate; }
 
-  :global(html[data-opening]) .tide::before {
+  :global(html[data-opening]) .texture {
     animation: dawn .68s ease-out, drift 48s .68s ease-in-out infinite alternate;
   }
 }

@@ -4,7 +4,7 @@ import { IPhone } from "./iphone";
 import "./project-cards.css";
 import styles from "./web-preview.module.css";
 import { useSearchParams } from "next/navigation";
-import Image from "next/image";
+import { ProgressiveImage as Image } from "./progressive-image";
 import Link from "./route-link";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
@@ -27,7 +27,6 @@ export function Artwork({
       data-hero={hero || undefined}
       className="artwork"
       data-project={item.slug}
-      data-full={item.images[0].src}
       style={{ backgroundColor: item.color }}
       dir="ltr"
     >

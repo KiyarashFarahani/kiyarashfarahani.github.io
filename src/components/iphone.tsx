@@ -16,6 +16,9 @@ const edges = {
   ],
 };
 
+
+import { thumbnails } from "./progressive-image";
+
 export function IPhone({ app, index, src }: { src: string; app: App; index: number }) {
   const id = useId();
   const [left, right, bottom] = edges[app][index];
@@ -37,6 +40,11 @@ export function IPhone({ app, index, src }: { src: string; app: App; index: numb
           <stop stopColor={left} />
           <stop offset="1" stopColor={right} />
         </linearGradient>
+        <linearGradient id={id + "shine"} x1="0" y1="0" x2="1" y2=".08">
+          <stop stopColor="#414145" />
+          <stop offset=".5" stopColor="#737378" />
+          <stop offset="1" stopColor="#414145" />
+        </linearGradient>
         <clipPath id={id + "screen"}>
           <rect x="22" y="21" width="396" height="858" rx="57" />
         </clipPath>
@@ -57,8 +65,14 @@ export function IPhone({ app, index, src }: { src: string; app: App; index: numb
       <g clipPath={`url(#${id}screen)`}>
         <rect width="440" height="900" fill={bottom} />
         <rect width="440" height="84" fill={`url(#${id}bar)`} />
-        <image href={src} x="22" y={app === "artist" ? 82 : 33} width="396" height={app === "artist" ? 775 : 824}
+        <g clipPath={`url(#${id}content)`}>
+          <rect x="22" y="82" width="396" height="775" fill="#414145" />
+          <rect className="screen-shimmer" y="82" width="220" height="775" fill={`url(#${id}shine)`} />
+        </g>
+        {[thumbnails.get(src), src].filter(Boolean).map((url) => (
+        <image key={url} href={url} style={{ opacity: 0, transition: "opacity 400ms" }} onLoad={event => { event.currentTarget.style.opacity = "1"; event.currentTarget.parentElement?.querySelector(".screen-shimmer")?.setAttribute("display", "none") }} x="22" y={app === "artist" ? 82 : 33} width="396" height={app === "artist" ? 775 : 824}
           preserveAspectRatio="none" clipPath={`url(#${id}content)`} />
+        ))}
         <rect x="157" y="32" width="126" height="37" rx="18.5" fill="#000" />
         <circle cx="264" cy="50" r="7" fill="#10111a" />
         <circle cx="265" cy="49" r="3" fill="#26294a" />

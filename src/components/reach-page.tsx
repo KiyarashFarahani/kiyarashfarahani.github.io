@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProgressiveImage as Image } from "./progressive-image";
 import {useEffect, useRef, useState} from "react";
 import styles from "./reach.module.css";
 import data from "@/data/site.json";

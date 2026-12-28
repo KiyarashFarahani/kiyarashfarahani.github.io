@@ -128,10 +128,6 @@ function transitionTo(from: string, to: string, navigate?: () => void) {
   const closing = to === "/projects" && from.startsWith("/projects/");
   const slug = opening ? to.split("/")[2] : closing ? from.split("/")[2] : "";
   const before = slug && markArtwork(slug);
-  if (opening && before) {
-    const source = before.dataset.full;
-    if (source) new Image().src = source;
-  }
   if (opening) origin = { slug, top: window.scrollY };
   const root = document.documentElement;
   root.dataset.routing = before ? "project" : "page";
