@@ -186,7 +186,9 @@ function transitionTo(from: string, to: string, navigate?: () => void) {
     }
   });
   current = transition;
-  void transition.ready.catch(() => {});
+  void transition.ready.then(() => {
+    if (before && current === transition) animateArtwork();
+  }).catch(() => {});
   void transition.finished.finally(() => {
     if (current !== transition) return;
     document
@@ -197,4 +199,36 @@ function transitionTo(from: string, to: string, navigate?: () => void) {
     delete root.dataset.routing;
     current = undefined;
   });
+}
+
+// Keep each snapshot at its final layout size. Resizing the live image on
+// every frame can shift its crop as the browser rounds fractional pixels.
+function animateArtwork() {
+  for (const animation of document.getAnimations()) {
+    const effect = animation.effect;
+    if (!(effect instanceof KeyframeEffect)) continue;
+    if (
+      effect.pseudoElement !== "::view-transition-group(cover)" &&
+      effect.pseudoElement !== "::view-transition-group(artwork)"
+    ) continue;
+
+    const frames = effect.getKeyframes();
+    if (frames.length !== 2) continue;
+    const [from, to] = frames;
+    const width = parseFloat(String(to.width));
+    const height = parseFloat(String(to.height));
+    const scaleX = parseFloat(String(from.width)) / width;
+    const scaleY = parseFloat(String(from.height)) / height;
+    if (!Number.isFinite(scaleX) || !Number.isFinite(scaleY)) continue;
+
+    // Keep the pivot at the center when replacing the browser's size animation.
+    const start = new DOMMatrix(String(from.transform)).scale(scaleX, scaleY);
+    start.e += (scaleX - 1) * width / 2;
+    start.f += (scaleY - 1) * height / 2;
+    const transformOrigin = "50% 50%";
+    effect.setKeyframes([
+      { transform: start.toString(), transformOrigin, easing: from.easing },
+      { transform: String(to.transform), transformOrigin },
+    ]);
+  }
 }
