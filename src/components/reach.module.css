@@ -63,7 +63,7 @@
   margin:6cqw 0 3cqw;
   padding-bottom:3cqw;
   border-bottom:1px solid #163c3850;
-  font:400 6.8cqw/1.2 var(--font-display);
+  font:400 6.8cqw/1.2 var(--font-body);
   overflow-wrap:anywhere;
   gap:8px;
 }
