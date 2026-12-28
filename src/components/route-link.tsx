@@ -1,9 +1,10 @@
 "use client";
 
 import { stagePage } from "./route-motion";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useLayoutEffect, type ComponentProps } from "react";
+import { useLayoutEffect, useTransition, type ComponentProps } from "react";
 
 let committed: (() => void) | undefined;
 let clearStage: (() => void) | undefined;
@@ -95,22 +96,38 @@ type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: string };
 
 export default function RouteLink({ href, ...props }: Props) {
   const router = useRouter();
+  const [pending, startNavigation] = useTransition();
   return (
     <Link
       {...props}
       href={href}
+      data-pending={pending || undefined}
       onNavigate={(event) => {
         const from = location.pathname.replace(/\/$/, "");
         const to = href.split("?")[0].replace(/\/$/, "");
+        if (from === to) return;
+        event.preventDefault();
         if (
-          from === to ||
           !document.startViewTransition ||
           matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
+        ) {
+          startNavigation(() => router.push(href));
           return;
+        }
 
-        event.preventDefault();
-        transitionTo(from, to, () => router.push(href, { scroll: false }));
+        // Paint pending feedback into the outgoing snapshot. React keeps
+        // it active until the router finishes, even after the snapshot timeout.
+        let release!: () => void;
+        const snapshot = new Promise<void>((resolve) => {
+          release = resolve;
+        });
+        flushSync(() => {
+          startNavigation(async () => {
+            await snapshot;
+            startNavigation(() => router.push(href, { scroll: false }));
+          });
+        });
+        transitionTo(from, to, release);
       }}
     />
   );

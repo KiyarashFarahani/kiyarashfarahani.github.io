@@ -245,3 +245,27 @@ html[lang="ja"] main h1.hero-name {
   from { transform: translateX(-220px); }
   to { transform: translateX(440px); }
 }
+
+header nav a[data-pending] {
+  color: white;
+  background-color: rgb(255 255 255 / 22%);
+  transition: none;
+}
+
+header nav:has(a[data-pending]) a[aria-current]:not([data-pending]) {
+  background-color: transparent;
+}
+
+a[data-pending] {
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header nav a[data-pending] {
+    animation: nav-wait 650ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes nav-wait {
+  to { background-color: rgb(255 255 255 / 10%); }
+}
