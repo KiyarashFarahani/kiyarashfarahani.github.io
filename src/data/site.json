@@ -168,12 +168,12 @@
       "language": "TypeScript",
       "stack": [
         "TypeScript",
+        "React",
         "Next.js",
         "Python",
         "Three.js",
         "React",
         "Rive",
-        "MUI",
         "Motion"
       ],
       "images": [
@@ -237,10 +237,10 @@
       ]
     },
     {
-      "title": "Arsoun",
+      "title": "Arsoun Soundsculptures",
       "slug": "arsoun",
       "group": "web",
-      "color": "#594435",
+      "color": "#6e5441",
       "layout": "windows",
       "status": "published",
       "site": "https://arsoun.art",
@@ -249,8 +249,13 @@
       "language": "TypeScript",
       "stack": [
         "TypeScript",
+        "React",
         "Next.js",
-        "React"
+        "PostgreSQL",
+        "Motion",
+        "Payload CMS",
+        "Redis",
+        "Tailwind CSS"
       ],
       "images": [
         {
@@ -304,11 +309,12 @@
       "github": "https://github.com/KiyarashFarahani/Nimnegah-Website",
       "language": "TypeScript",
       "stack": [
+        "Typescript",
+        "React",
         "Next.js",
         "Payload CMS",
         "PostgreSQL",
         "Redis",
-        "React",
         "Tailwind CSS",
         "Vitest"
       ],
@@ -370,7 +376,7 @@
       ]
     },
     {
-      "title": "Masoud Azad",
+      "title": "Animator's Portfolio",
       "slug": "animator",
       "group": "web",
       "color": "#3d5030",
@@ -386,8 +392,7 @@
         "GSAP",
         "Motion",
         "React",
-        "Tailwind CSS",
-        "Sharp"
+        "Tailwind CSS"
       ],
       "images": [
         {
