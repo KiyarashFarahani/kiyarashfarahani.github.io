@@ -1,0 +1,659 @@
+{
+  "meta": {
+    "title": "Kiyarash Farahani",
+    "description": "Developer from Iran, Making Mobile Applications and Websites"
+  },
+  "dictionaries": {
+    "en": {
+      "nav": {
+        "home": "Home",
+        "projects": "Projects",
+        "about": "About Me",
+        "reach": "Reach Me"
+      },
+      "hero": {
+        "firstName": "Kiyarash",
+        "lastName": "Farahani",
+        "subtitle": "Website & Mobile Application Developer",
+        "cta": "View Projects",
+        "ctaContact": "Get in Touch"
+      },
+      "projects": {
+        "title": "Projects",
+        "web": "Web",
+        "other": "Other",
+        "archived": "Archived"
+      },
+      "about": {
+        "title": "About Me",
+        "p1": "I’m Kiyarash Farahani, a developer based in Iran. I build websites and mobile apps.",
+        "p2": "I like building things people can play with, from a handpan you can try in your browser to a spinning wheel of the music your friends shared on Telegram.",
+        "focusAreas": "Focus Areas",
+        "areas": [
+          "Mobile Application Development",
+          "Full-Stack Web Applications",
+          "Backend Development",
+          "UI/UX Design"
+        ]
+      },
+      "reach": {
+        "title": "Reach Me",
+        "subtitle": "Got a project in mind or just want to say hello? Feel free to reach out."
+      }
+    },
+    "fa": {
+      "nav": {
+        "home": "خانه",
+        "projects": "پروژه‌ها",
+        "about": "درباره من",
+        "reach": "تماس"
+      },
+      "hero": {
+        "firstName": "کیارش",
+        "lastName": "فراهانی",
+        "subtitle": "توسعه‌دهنده وب‌سایت و اپلیکیشن موبایل",
+        "cta": "پروژه‌ها",
+        "ctaContact": "تماس با من"
+      },
+      "projects": {
+        "title": "پروژه‌ها",
+        "web": "وب",
+        "other": "سایر",
+        "archived": "آرشیو شده"
+      },
+      "about": {
+        "title": "درباره من",
+        "p1": "کیارش فراهانی هستم، توسعه‌دهنده وب و اپلیکیشن موبایل در ایران.",
+        "p2": "دوست دارم چیزهایی بسازم که بشود با آن‌ها بازی کرد؛ از هندپنی که در مرورگر می‌نوازید تا گردونه‌ای که سبک‌های موسیقی به‌اشتراک‌گذاشته‌شده در گروه تلگرام‌تان را نشان می‌دهد.",
+        "focusAreas": "حوزه‌های تمرکز",
+        "areas": [
+          "توسعه اپلیکیشن موبایل",
+          "اپلیکیشن‌های وب فول‌استک",
+          "توسعه بک‌اند",
+          "طراحی رابط و تجربه کاربری"
+        ]
+      },
+      "reach": {
+        "title": "تماس با من",
+        "subtitle": "ایده‌ای در ذهن داری یا فقط می‌خوای سلام کنی؟ خوشحال می‌شم ازت بشنوم."
+      }
+    },
+    "ja": {
+      "nav": {
+        "home": "ホーム",
+        "projects": "プロジェクト",
+        "about": "私について",
+        "reach": "お問い合わせ"
+      },
+      "hero": {
+        "firstName": "キヤラシュ",
+        "lastName": "ファラハニ",
+        "subtitle": "ウェブサイト・モバイルアプリ開発者",
+        "cta": "プロジェクトを見る",
+        "ctaContact": "気軽に連絡する"
+      },
+      "projects": {
+        "title": "プロジェクト",
+        "web": "ウェブ",
+        "other": "その他",
+        "archived": "アーカイブ済み"
+      },
+      "about": {
+        "title": "私について",
+        "p1": "イランを拠点にウェブサイトとモバイルアプリを開発しているキヤラシュ・ファラハニです。",
+        "p2": "ブラウザーで演奏できるハンドパンや、Telegram で友人がシェアした曲のジャンルを回して楽しむルーレットなど、触って遊べるものを作るのが好きです。",
+        "focusAreas": "得意分野",
+        "areas": [
+          "モバイルアプリ開発",
+          "フルスタックウェブアプリケーション",
+          "バックエンド開発",
+          "UI/UXデザイン"
+        ]
+      },
+      "reach": {
+        "title": "お問い合わせ",
+        "subtitle": "プロジェクトの相談でも、ちょっと挨拶したいだけでも、気軽に声をかけてください。"
+      }
+    }
+  },
+  "labels": {
+    "en": {
+      "comingSoon": "Coming soon",
+      "site": "Visit website",
+      "backend": "Backend on GitHub",
+      "previousSlide": "Previous",
+      "close": "Close",
+      "next": "Next project",
+      "source": "View on GitHub",
+      "built": "Built with",
+      "gallery": "Screenshots",
+      "nextSlide": "Next"
+    },
+    "fa": {
+      "comingSoon": "به‌زودی",
+      "site": "مشاهده سایت",
+      "backend": "کد سرور در گیت‌هاب",
+      "previousSlide": "قبلی",
+      "close": "بستن",
+      "next": "پروژه بعدی",
+      "source": "مشاهده در گیت‌هاب",
+      "built": "فناوری‌ها",
+      "gallery": "تصاویر پروژه",
+      "nextSlide": "بعدی"
+    },
+    "ja": {
+      "comingSoon": "近日公開",
+      "site": "サイトを見る",
+      "backend": "バックエンドのコード",
+      "previousSlide": "前へ",
+      "close": "閉じる",
+      "next": "次のプロジェクト",
+      "source": "GitHub で見る",
+      "built": "使用技術",
+      "gallery": "スクリーンショット",
+      "nextSlide": "次へ"
+    }
+  },
+  "projects": [
+    {
+      "title": "Telegram Wrapped",
+      "slug": "telegram-wrapped",
+      "group": "web",
+      "color": "#633746",
+      "layout": "windows",
+      "status": "published",
+      "site": "https://compusic.vercel.app/wrapped",
+      "backend": "",
+      "github": "https://github.com/BobRashSuperSecretOrganization/telegram-wrapped",
+      "language": "TypeScript",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Python",
+        "Three.js"
+      ],
+      "images": [
+        {
+          "alt": "Compusic Wrapped homepage",
+          "src": "/work/telegram-wrapped0.webp",
+          "thumb": "/thumbs/telegram-wrapped0.webp"
+        },
+        {
+          "alt": "Group genre wheel",
+          "src": "/work/telegram-wrapped1.webp",
+          "thumb": "/thumbs/telegram-wrapped1.webp"
+        },
+        {
+          "alt": "Shareable group statistics",
+          "src": "/work/telegram-wrapped2.webp",
+          "thumb": "/thumbs/telegram-wrapped2.webp"
+        },
+        {
+          "src": "/work/telegram-wrapped3.webp",
+          "alt": "Opening of the group story",
+          "thumb": ""
+        },
+        {
+          "src": "/work/telegram-wrapped4.webp",
+          "alt": "Group listening history on a record sleeve",
+          "thumb": ""
+        },
+        {
+          "src": "/work/compguys/kiyarash.webp",
+          "alt": "Kiyarash’s CompGuy",
+          "thumb": ""
+        },
+        {
+          "src": "/work/compguys/barbod.webp",
+          "alt": "Barbod’s CompGuy",
+          "thumb": ""
+        },
+        {
+          "src": "/work/compguys/amirabbas.webp",
+          "alt": "Amirabbas’s CompGuy",
+          "thumb": ""
+        },
+        {
+          "src": "/work/compguys/omid.webp",
+          "alt": "Omid’s CompGuy",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "A music recap for Telegram groups",
+        "Built for Compusic, Telegram Wrapped turns a group chat export into two stories. The group recap follows the songs and artists people shared. Each member can revisit their first track and see which posts got the most reactions."
+      ],
+      "fa": [
+        "مرور موسیقی‌های گروه تلگرام",
+        "تلگرام رپد را برای گروه کامپیوسیک ساختیم. از خروجی گفت‌وگو دو روایت شکل می‌گیرد. یکی آهنگ‌ها و هنرمندان محبوب گروه را مرور می‌کند و دیگری اولین آهنگ هر عضو و پُرواکنش‌ترین پست‌هایش را نشان می‌دهد."
+      ],
+      "ja": [
+        "Telegram グループの音楽の振り返り",
+        "Compusic のために作ったサービスです。チャットの履歴から、グループ全体で共有した楽曲やアーティストを振り返れます。個人別のストーリーでは、初めて投稿した曲や反応の多かった投稿を紹介します。"
+      ]
+    },
+    {
+      "title": "Arsoun",
+      "slug": "arsoun",
+      "group": "web",
+      "color": "#594435",
+      "layout": "windows",
+      "status": "published",
+      "site": "https://arsoun.art",
+      "backend": "",
+      "github": "",
+      "language": "TypeScript",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React"
+      ],
+      "images": [
+        {
+          "alt": "Arsoun Soundsculptures homepage",
+          "src": "/work/arsoun0.webp",
+          "thumb": "/thumbs/arsoun0.webp"
+        },
+        {
+          "alt": "Handpan catalog",
+          "src": "/work/arsoun1.webp",
+          "thumb": "/thumbs/arsoun1.webp"
+        },
+        {
+          "alt": "Interactive handpan player",
+          "src": "/work/arsoun2.webp",
+          "thumb": "/thumbs/arsoun2.webp"
+        },
+        {
+          "src": "/work/arsoun3.webp",
+          "alt": "F# Pygmy handpan details and specifications",
+          "thumb": ""
+        },
+        {
+          "src": "/work/arsoun4.webp",
+          "alt": "Handpan scale explorer on desktop and mobile",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "Handpan catalog and interactive player",
+        "Arsoun makes handpans by hand in Bandar-e Anzali, Iran. Visitors can browse available instruments, explore their scales and play individual notes in the browser."
+      ],
+      "fa": [
+        "گالری هندپن و ساز تعاملی",
+        "آرسون در بندر انزلی هندپن‌های دست‌ساز تولید می‌کند. بازدیدکنندگان می‌توانند سازهای موجود را ببینند، گام‌ها را بررسی کنند و نت‌های هر ساز را در مرورگر بنوازند."
+      ],
+      "ja": [
+        "ハンドパンのカタログと試奏サイト",
+        "イランのバンダレ・アンザリーでハンドパンを手作りする Arsoun のサイトです。楽器を見比べ、音階を調べ、ブラウザーで一音ずつ試奏できます。"
+      ]
+    },
+    {
+      "title": "Nimnegah Academy",
+      "slug": "nimnegah",
+      "group": "web",
+      "color": "#72485b",
+      "layout": "single",
+      "status": "published",
+      "site": "",
+      "backend": "",
+      "github": "https://github.com/KiyarashFarahani/Nimnegah-Website",
+      "language": "TypeScript",
+      "stack": [
+        "Next.js",
+        "Payload CMS",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "images": [
+        {
+          "alt": "Academy logo",
+          "src": "/work/nimnegah0.webp",
+          "thumb": "/thumbs/nimnegah0.webp"
+        }
+      ],
+      "en": [
+        "Online course platform",
+        "Students sign in with a one-time SMS code, buy a course through Zarinpal and watch lessons in SpotPlayer. The academy manages its course catalog in Payload CMS."
+      ],
+      "fa": [
+        "سامانه آموزش آنلاین",
+        "هنرجو با رمز یک‌بارمصرف پیامکی وارد می‌شود، دوره را از طریق زرین‌پال می‌خرد و درس‌ها را در اسپات‌پلیر می‌بیند. آموزشگاه دوره‌ها را با Payload CMS مدیریت می‌کند."
+      ],
+      "ja": [
+        "オンライン講座の販売サイト",
+        "受講者は SMS の認証コードでログインし、Zarinpal で講座を購入して SpotPlayer で授業を視聴します。講座情報は Payload CMS で管理します。"
+      ]
+    },
+    {
+      "title": "Herdr Nocturne",
+      "slug": "nocturne",
+      "group": "other",
+      "color": "#464638",
+      "layout": "single",
+      "status": "published",
+      "site": "",
+      "backend": "",
+      "github": "https://github.com/KiyarashFarahani/herdr-nocturne",
+      "language": "JavaScript",
+      "stack": [
+        "JavaScript",
+        "Python",
+        "Herdr"
+      ],
+      "images": [
+        {
+          "alt": "Nocturne workspace",
+          "src": "/work/nocturne0.webp",
+          "thumb": "/thumbs/nocturne0.webp"
+        }
+      ],
+      "en": [
+        "Desktop workspace for Herdr",
+        "Translucent panels keep terminal sessions and agent status visible over a painting. Shuffle switches between eight included works or images from a personal collection on macOS, Linux and Windows."
+      ],
+      "fa": [
+        "محیط کار برای Herdr",
+        "پنل‌های نیمه‌شفاف، ترمینال‌ها و وضعیت عامل‌ها را روی پس‌زمینه نقاشی نشان می‌دهند. در مک، لینوکس و ویندوز می‌توان میان هشت نقاشی یا تصاویر شخصی جابه‌جا شد."
+      ],
+      "ja": [
+        "Herdr のデスクトップレイアウト",
+        "絵画を背景に、半透明のパネルでターミナルとエージェントの状態を確認できます。macOS、Linux、Windows で8点の絵画や手持ちの画像を切り替えられます。"
+      ]
+    },
+    {
+      "title": "Masoud Azad",
+      "slug": "animator",
+      "group": "web",
+      "color": "#3d5030",
+      "layout": "windows",
+      "status": "published",
+      "site": "https://masoudazad.com",
+      "backend": "",
+      "github": "https://github.com/KiyarashFarahani/Animator-Portfolio",
+      "language": "TypeScript",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "GSAP",
+        "Motion"
+      ],
+      "images": [
+        {
+          "alt": "Masoud Azad homepage",
+          "src": "/work/animator0.webp",
+          "thumb": "/thumbs/animator0.webp"
+        },
+        {
+          "alt": "Selected work",
+          "src": "/work/animator1.webp",
+          "thumb": "/thumbs/animator1.webp"
+        },
+        {
+          "alt": "Character & Concept",
+          "src": "/work/animator2.webp",
+          "thumb": "/thumbs/animator2.webp"
+        },
+        {
+          "src": "/work/animator3.webp",
+          "alt": "Sky Swamp project cover",
+          "thumb": ""
+        },
+        {
+          "src": "/work/animator4.webp",
+          "alt": "Blo and Bla Bla character introduction",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "Animation portfolio website",
+        "A portfolio site for Masoud Azad’s character animation and visual development work. Project pages combine a media grid with a dedicated viewer so visitors can move from a collection to a single piece."
+      ],
+      "fa": [
+        "وب‌سایت نمونه‌کارهای انیمیشن",
+        "وب‌سایت نمونه‌کارهای مسعود آزاد در زمینه انیمیشن شخصیت و توسعه بصری. در هر پروژه می‌توان مجموعه آثار را دید و هر اثر را جداگانه باز کرد."
+      ],
+      "ja": [
+        "アニメーターのポートフォリオサイト",
+        "Masoud Azad のキャラクターアニメーションとビジュアル開発を紹介するサイトです。プロジェクトごとの一覧から個別の作品をビューアーで開けます。"
+      ]
+    },
+    {
+      "title": "Kiana Farahani",
+      "slug": "artist",
+      "group": "web",
+      "color": "#224651",
+      "layout": "single",
+      "status": "published",
+      "site": "https://kiana-farahani.vercel.app",
+      "backend": "",
+      "github": "https://github.com/KiyarashFarahani/Artist-Portfolio",
+      "language": "TypeScript",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Framer Motion",
+        "Lenis"
+      ],
+      "images": [
+        {
+          "alt": "Portfolio homepage",
+          "src": "/work/artist0.webp",
+          "thumb": "/thumbs/artist0.webp"
+        },
+        {
+          "src": "/work/artist1.webp",
+          "alt": "Storyboard sequences",
+          "thumb": ""
+        },
+        {
+          "src": "/work/artist2.webp",
+          "alt": "Illustration gallery",
+          "thumb": ""
+        },
+        {
+          "src": "/work/artist3.webp",
+          "alt": "Character design collections",
+          "thumb": ""
+        },
+        {
+          "src": "/work/artist4.webp",
+          "alt": "Artist biography and portrait",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "Illustration and storyboard website",
+        "Kiana Farahani’s portfolio presents character designs in galleries and storyboards in sequence. Persian navigation and English titles share the same layout."
+      ],
+      "fa": [
+        "وب‌سایت تصویرسازی و استوری‌بورد",
+        "در وب‌سایت کیانا فراهانی طراحی‌های شخصیت در گالری‌ها و استوری‌بوردها به ترتیب روایت نمایش داده می‌شوند. منوی فارسی و عنوان‌های انگلیسی در یک چیدمان قرار دارند."
+      ],
+      "ja": [
+        "イラストと絵コンテの作品サイト",
+        "Kiana Farahani のキャラクターデザインをギャラリーで、絵コンテを物語の順に紹介します。ペルシャ語のメニューと英語の見出しを同じ画面に配置しました。"
+      ]
+    },
+    {
+      "title": "Mono",
+      "slug": "mono",
+      "group": "other",
+      "color": "#343e60",
+      "layout": "mono",
+      "status": "published",
+      "site": "",
+      "backend": "",
+      "github": "https://github.com/KiyarashFarahani/AP-Flutter-Project",
+      "language": "Dart",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Java",
+        "TCP"
+      ],
+      "images": [
+        {
+          "alt": "Home",
+          "src": "/work/mono0.webp",
+          "thumb": "/thumbs/mono0.webp"
+        },
+        {
+          "alt": "Now playing",
+          "src": "/work/mono1.webp",
+          "thumb": "/thumbs/mono1.webp"
+        },
+        {
+          "alt": "Playlists",
+          "src": "/work/mono2.webp",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "Cross-platform music player",
+        "Mono pairs a Flutter player with a Java streaming server. Listeners can browse tracks, build playlists and share them. The Flutter client communicates with the Java server over TCP sockets."
+      ],
+      "fa": [
+        "پخش‌کننده موسیقی چندسکویی",
+        "مونو یک پخش‌کننده با فلاتر و یک سرور پخش موسیقی با جاوا دارد. کاربر می‌تواند آهنگ‌ها را مرور کند و فهرست پخش بسازد و به اشتراک بگذارد. برنامه فلاتر از طریق سوکت TCP با سرور جاوا ارتباط برقرار می‌کند."
+      ],
+      "ja": [
+        "クロスプラットフォーム音楽プレーヤー",
+        "Flutter のプレーヤーと Java の配信サーバーを組み合わせました。曲を探し、プレイリストを作成して共有できます。Flutter と Java の間は TCP ソケットで通信します。"
+      ]
+    },
+    {
+      "title": "WeatherApp",
+      "slug": "weather",
+      "group": "other",
+      "color": "#184667",
+      "layout": "weather",
+      "status": "published",
+      "site": "",
+      "backend": "",
+      "github": "https://github.com/KiyarashFarahani/WeatherApp",
+      "language": "Kotlin",
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Retrofit",
+        "OpenWeatherMap"
+      ],
+      "images": [
+        {
+          "alt": "Night",
+          "src": "/work/weather0.webp",
+          "thumb": "/thumbs/weather0.webp"
+        },
+        {
+          "alt": "Day",
+          "src": "/work/weather1.webp",
+          "thumb": "/thumbs/weather1.webp"
+        },
+        {
+          "alt": "City search",
+          "src": "/work/weather2.webp",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "Local weather for Android",
+        "A city search connects the Android interface to OpenWeatherMap through Retrofit. The main screen gives the temperature and current conditions room to stand out, with different palettes for day and night."
+      ],
+      "fa": [
+        "آب‌وهوا برای اندروید",
+        "با جست‌وجوی شهر، برنامه از طریق Retrofit اطلاعات را از OpenWeatherMap دریافت می‌کند. در صفحه اصلی، دما و وضعیت فعلی هوا با رنگ‌های متفاوت برای روز و شب نمایش داده می‌شوند."
+      ],
+      "ja": [
+        "Android 向け天気アプリ",
+        "都市を検索すると、Retrofit を通じて OpenWeatherMap からデータを取得します。昼と夜で配色を切り替え、現在の気温と天気がひと目で分かる画面にしました。"
+      ]
+    },
+    {
+      "title": "Flaskpost",
+      "slug": "flaskpost",
+      "group": "web",
+      "color": "#48382b",
+      "layout": "single",
+      "status": "soon",
+      "site": "",
+      "backend": "",
+      "github": "",
+      "language": "Next.js",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "drand",
+        "Arweave"
+      ],
+      "images": [
+        {
+          "alt": "Flaskpost homepage",
+          "src": "/flaskpost.webp",
+          "thumb": ""
+        }
+      ],
+      "en": [
+        "Seal a message or file in your browser and choose when it can be opened.",
+        ""
+      ],
+      "fa": [
+        "پیام یا فایل را در مرورگر رمزگذاری کنید و زمان باز شدن آن را تعیین کنید.",
+        ""
+      ],
+      "ja": [
+        "メッセージやファイルをブラウザーで暗号化し、開封できる日時を指定します。",
+        ""
+      ]
+    }
+  ],
+  "about": {
+    "portrait": "/kiyarash.webp",
+    "signature": "/signature.webp",
+    "tools": [
+      [
+        "Kotlin",
+        "Dart",
+        "Flutter"
+      ],
+      [
+        "TypeScript",
+        "React",
+        "Next.js"
+      ],
+      [
+        "Python",
+        "Go",
+        "Java",
+        "SQLite"
+      ],
+      [
+        "Tailwind CSS",
+        "Three.js",
+        "GSAP"
+      ]
+    ]
+  },
+  "contacts": [
+    {
+      "title": "GitHub",
+      "label": "KiyarashFarahani",
+      "href": "https://github.com/KiyarashFarahani"
+    },
+    {
+      "title": "Email",
+      "label": "farahanikiyarash@gmail.com",
+      "href": "mailto:farahanikiyarash@gmail.com"
+    },
+    {
+      "title": "LinkedIn",
+      "label": "Kiyarash Farahani",
+      "href": "https://www.linkedin.com/in/kiyarash-farahani"
+    },
+    {
+      "title": "Telegram",
+      "label": "@KiyarashNF",
+      "href": "https://t.me/KiyarashNF"
+    }
+  ]
+}
