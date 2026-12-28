@@ -14,13 +14,13 @@ export function ProgressiveImage({ src, alt, className, ...props }: Props) {
   const [decoded, setDecoded] = useState("");
   const thumb = !props.ref && props.loading === "eager" && thumbnails.get(src);
   const loaded = decoded === src;
-  const wrapped = !props.fill && !thumb && !props.ref;
+  const wrapped = !props.fill && !props.ref;
   const image = (
     <Image
       {...props}
       src={src}
       alt={alt}
-      className={wrapped ? "block size-full rounded-[inherit] object-[inherit]" : className}
+      className={wrapped ? "relative block size-full rounded-[inherit] object-[inherit]" : className}
       style={{
         ...props.style,
         opacity: loaded ? 1 : 0,
@@ -32,19 +32,23 @@ export function ProgressiveImage({ src, alt, className, ...props }: Props) {
   );
 
   if (props.ref) return image;
+  const fallback = thumb && !loaded && (
+    <Image src={thumb} alt="" fill unoptimized loading="eager"
+      className={className?.includes("object-contain") ? "object-contain" : "object-cover rounded-2xl"} />
+  );
   if (wrapped) {
     return (
-      <span className={`${loaded ? "" : "image-skeleton"} inline-block ${className ?? ""}`}>{image}</span>
+      <span className={`${loaded ? "" : "image-skeleton"} relative inline-block ${className ?? ""}`}>
+        {fallback}
+        {image}
+      </span>
     );
   }
 
   return (
     <>
       {!loaded && <span aria-hidden className="image-skeleton absolute inset-0 rounded-[inherit]" />}
-      {thumb && !loaded && (
-        <Image src={thumb} alt="" fill unoptimized loading="eager"
-          className={className?.includes("object-contain") ? "object-contain" : "object-cover rounded-2xl"} />
-      )}
+      {fallback}
       {image}
     </>
   );

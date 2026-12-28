@@ -205,7 +205,7 @@ html[lang="ja"] main h1.hero-name {
 }
 [data-morph] { view-transition-name: artwork; }
 [data-morph] > div > div:first-child,
-[data-morph] > img,
+[data-morph][data-hero] > span,
 [data-morph] > svg:first-child,
 [data-morph] > .still { view-transition-name: cover; }
 
