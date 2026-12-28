@@ -89,7 +89,7 @@ export function ProjectDetail({ index }: { index: number }) {
                 <li
                   key={tech}
                   dir="ltr"
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/[.06] ring-1 ring-inset ring-white/10 text-xs text-white/85"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white/10 text-xs text-white/85"
                 >
                   <Icon
                     size={16}
@@ -115,7 +115,7 @@ export function ProjectDetail({ index }: { index: number }) {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full py-3 px-5 bg-white/10 hover:bg-white/20 first:bg-white first:text-black first:hover:bg-[var(--accent)] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-full py-3 px-5 frosted-glass first:bg-white first:text-black first:hover:bg-[var(--accent)] transition-colors"
                     >
                       {label}
                       <ArrowUpRight size={16} aria-hidden />
@@ -129,7 +129,7 @@ export function ProjectDetail({ index }: { index: number }) {
       </Gallery>
       <Link
         href={"/projects/" + next.slug}
-        className="mt-16 border-t border-white/20 pt-6 flex items-center gap-4 hover:text-blue-200"
+        className="mt-16 pt-6 flex items-center gap-4 hover:text-blue-200"
       >
         {copy.next} <bdi className="ms-auto text-2xl">{next.title}</bdi>{" "}
         <ArrowRight className="rtl:rotate-180" />

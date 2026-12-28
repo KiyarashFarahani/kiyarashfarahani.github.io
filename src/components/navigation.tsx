@@ -99,7 +99,7 @@ export function Navigation() {
           {open && (
             <div
               role="menu"
-              className={`absolute top-full mt-2 min-w-[180px] rounded-2xl bg-black/75 backdrop-blur-xl border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.45)] overflow-hidden p-2 ${locale === "fa" ? "left-0 right-auto" : "right-0"}`}
+              className={`absolute top-full mt-2 min-w-[180px] rounded-2xl bg-black/80 backdrop-blur-md shadow-[0_16px_40px_rgba(0,0,0,0.45)] overflow-hidden p-2 ${locale === "fa" ? "left-0 right-auto" : "right-0"}`}
             >
               {LANGUAGES.map((lang) => {
                 const active = locale === lang.code;

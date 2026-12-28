@@ -170,7 +170,11 @@
         "TypeScript",
         "Next.js",
         "Python",
-        "Three.js"
+        "Three.js",
+        "React",
+        "Rive",
+        "MUI",
+        "Motion"
       ],
       "images": [
         {
@@ -303,7 +307,10 @@
         "Next.js",
         "Payload CMS",
         "PostgreSQL",
-        "Redis"
+        "Redis",
+        "React",
+        "Tailwind CSS",
+        "Vitest"
       ],
       "images": [
         {
@@ -339,7 +346,8 @@
       "stack": [
         "JavaScript",
         "Python",
-        "Herdr"
+        "Herdr",
+        "Node.js"
       ],
       "images": [
         {
@@ -376,7 +384,10 @@
         "Next.js",
         "TypeScript",
         "GSAP",
-        "Motion"
+        "Motion",
+        "React",
+        "Tailwind CSS",
+        "Sharp"
       ],
       "images": [
         {
@@ -433,7 +444,10 @@
         "Next.js",
         "TypeScript",
         "Framer Motion",
-        "Lenis"
+        "Lenis",
+        "React",
+        "Tailwind CSS",
+        "Lucide"
       ],
       "images": [
         {
@@ -490,7 +504,8 @@
         "Flutter",
         "Dart",
         "Java",
-        "TCP"
+        "TCP",
+        "WebSocket"
       ],
       "images": [
         {
@@ -537,7 +552,8 @@
         "Kotlin",
         "Android",
         "Retrofit",
-        "OpenWeatherMap"
+        "OpenWeatherMap",
+        "Material Design"
       ],
       "images": [
         {

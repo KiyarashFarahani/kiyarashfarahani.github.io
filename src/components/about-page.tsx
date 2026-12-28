@@ -22,7 +22,7 @@ export function AboutPage() {
             className="size-20 sm:size-28 -ms-5 mt-8 rotate-6 rounded-xl ring-4 ring-white/15 shadow-xl" />
         </div>
       </div>
-      <div className="mt-12 grid md:grid-cols-2 gap-12 lg:gap-20 border-t border-white/20 pt-10">
+      <div className="mt-12 grid md:grid-cols-2 gap-12 lg:gap-20 pt-10">
         <div>
           <p className="text-2xl sm:text-[28px] leading-9 sm:leading-10 text-pretty">{dict.about.p1}</p>
           <p className="mt-6 text-white/75 leading-7 text-pretty">{dict.about.p2}</p>

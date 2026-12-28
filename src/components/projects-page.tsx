@@ -1,5 +1,6 @@
 "use client";
 
+import { TechStack } from "./tech-stack";
 import { IPhone } from "./iphone";
 import "./project-cards.css";
 import styles from "./web-preview.module.css";
@@ -135,7 +136,7 @@ export function ProjectsPage({ group }: { group?: string }) {
         <h1 className="blur-heading text-6xl sm:text-8xl">
           {dict.projects.title}
         </h1>
-        <div className="flex gap-1 p-1 rounded-full bg-black/40 sm:mb-2">
+        <div className="flex gap-1 p-1 rounded-full bg-black/40 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.2)] sm:mb-2">
           {(["web", "other"] as const).map((value) => (
             <Link
               key={value}
@@ -177,13 +178,7 @@ export function ProjectsPage({ group }: { group?: string }) {
                 )}
               </div>
               <p className="project-tech">
-                <bdi dir="ltr">
-                  {Array.from(
-                    new Set([item.language, ...item.stack].filter(Boolean)),
-                  )
-                    .slice(0, 3)
-                    .join(" · ")}
-                </bdi>
+                <TechStack stack={item.stack} language={item.language} />
                 {item.repo && (
                   <GitHubStars count={item.repo.stargazers_count} />
                 )}

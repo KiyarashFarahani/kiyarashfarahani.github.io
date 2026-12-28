@@ -73,7 +73,7 @@ export function ReachPage() {
       </div>
     </div>
     <div className={`intro-actions ${styles.links}`}>
-      {links.map(([contact,Icon])=><a key={contact.title} href={contact.href} target="_blank" rel="noopener noreferrer" dir="ltr">
+      {links.map(([contact,Icon])=><a className="frosted-glass" key={contact.title} href={contact.href} target="_blank" rel="noopener noreferrer" dir="ltr">
         <div className={styles.icon}><Icon size={24}/></div>
         <div className="min-w-0">
           <span className="blur-heading">{contact.title}</span>
