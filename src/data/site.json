@@ -175,31 +175,31 @@
       "images": [
         {
           "alt": "Compusic Wrapped homepage",
-          "src": "/work/telegram-wrapped0.webp",
+          "src": "/work/telegram-wrapped0.avif",
           "thumb": "/thumbs/telegram-wrapped0.webp"
         },
         {
           "alt": "Group genre wheel",
-          "src": "/work/telegram-wrapped1.webp",
+          "src": "/work/telegram-wrapped1.avif",
           "thumb": "/thumbs/telegram-wrapped1.webp"
         },
         {
           "alt": "Shareable group statistics",
-          "src": "/work/telegram-wrapped2.webp",
+          "src": "/work/telegram-wrapped2.avif",
           "thumb": "/thumbs/telegram-wrapped2.webp"
         },
         {
-          "src": "/work/telegram-wrapped3.webp",
+          "src": "/work/telegram-wrapped3.avif",
           "alt": "Opening of the group story",
           "thumb": ""
         },
         {
-          "src": "/work/telegram-wrapped4.webp",
+          "src": "/work/telegram-wrapped4.avif",
           "alt": "Group listening history on a record sleeve",
           "thumb": ""
         },
         {
-          "src": "/work/compguys/kiyarash.webp",
+          "src": "/work/compguys/kiyarash.avif",
           "alt": "Kiyarash’s CompGuy",
           "thumb": ""
         },
@@ -251,26 +251,26 @@
       "images": [
         {
           "alt": "Arsoun Soundsculptures homepage",
-          "src": "/work/arsoun0.webp",
+          "src": "/work/arsoun0.avif",
           "thumb": "/thumbs/arsoun0.webp"
         },
         {
           "alt": "Handpan catalog",
-          "src": "/work/arsoun1.webp",
+          "src": "/work/arsoun1.avif",
           "thumb": "/thumbs/arsoun1.webp"
         },
         {
           "alt": "Interactive handpan player",
-          "src": "/work/arsoun2.webp",
+          "src": "/work/arsoun2.avif",
           "thumb": "/thumbs/arsoun2.webp"
         },
         {
-          "src": "/work/arsoun3.webp",
+          "src": "/work/arsoun3.avif",
           "alt": "F# Pygmy handpan details and specifications",
           "thumb": ""
         },
         {
-          "src": "/work/arsoun4.webp",
+          "src": "/work/arsoun4.avif",
           "alt": "Handpan scale explorer on desktop and mobile",
           "thumb": ""
         }
@@ -344,8 +344,8 @@
       "images": [
         {
           "alt": "Nocturne workspace",
-          "src": "/work/nocturne0.webp",
-          "thumb": "/thumbs/nocturne0.webp"
+          "src": "/work/nocturne0.avif",
+          "thumb": "/thumbs/nocturne0.avif"
         }
       ],
       "en": [
@@ -381,26 +381,26 @@
       "images": [
         {
           "alt": "Masoud Azad homepage",
-          "src": "/work/animator0.webp",
-          "thumb": "/thumbs/animator0.webp"
+          "src": "/work/animator0.avif",
+          "thumb": "/thumbs/animator0.avif"
         },
         {
           "alt": "Selected work",
-          "src": "/work/animator1.webp",
+          "src": "/work/animator1.avif",
           "thumb": "/thumbs/animator1.webp"
         },
         {
           "alt": "Character & Concept",
-          "src": "/work/animator2.webp",
+          "src": "/work/animator2.avif",
           "thumb": "/thumbs/animator2.webp"
         },
         {
-          "src": "/work/animator3.webp",
+          "src": "/work/animator3.avif",
           "alt": "Sky Swamp project cover",
           "thumb": ""
         },
         {
-          "src": "/work/animator4.webp",
+          "src": "/work/animator4.avif",
           "alt": "Blo and Bla Bla character introduction",
           "thumb": ""
         }
@@ -438,26 +438,26 @@
       "images": [
         {
           "alt": "Portfolio homepage",
-          "src": "/work/artist0.webp",
+          "src": "/work/artist0.avif",
           "thumb": "/thumbs/artist0.webp"
         },
         {
-          "src": "/work/artist1.webp",
+          "src": "/work/artist1.avif",
           "alt": "Storyboard sequences",
           "thumb": ""
         },
         {
-          "src": "/work/artist2.webp",
+          "src": "/work/artist2.avif",
           "alt": "Illustration gallery",
           "thumb": ""
         },
         {
-          "src": "/work/artist3.webp",
+          "src": "/work/artist3.avif",
           "alt": "Character design collections",
           "thumb": ""
         },
         {
-          "src": "/work/artist4.webp",
+          "src": "/work/artist4.avif",
           "alt": "Artist biography and portrait",
           "thumb": ""
         }
@@ -495,17 +495,17 @@
       "images": [
         {
           "alt": "Home",
-          "src": "/work/mono0.webp",
+          "src": "/work/mono0.avif",
           "thumb": "/thumbs/mono0.webp"
         },
         {
           "alt": "Now playing",
-          "src": "/work/mono1.webp",
+          "src": "/work/mono1.avif",
           "thumb": "/thumbs/mono1.webp"
         },
         {
           "alt": "Playlists",
-          "src": "/work/mono2.webp",
+          "src": "/work/mono2.avif",
           "thumb": ""
         }
       ],
@@ -542,17 +542,17 @@
       "images": [
         {
           "alt": "Night",
-          "src": "/work/weather0.webp",
+          "src": "/work/weather0.avif",
           "thumb": "/thumbs/weather0.webp"
         },
         {
           "alt": "Day",
-          "src": "/work/weather1.webp",
+          "src": "/work/weather1.avif",
           "thumb": "/thumbs/weather1.webp"
         },
         {
           "alt": "City search",
-          "src": "/work/weather2.webp",
+          "src": "/work/weather2.avif",
           "thumb": ""
         }
       ],
@@ -589,7 +589,7 @@
       "images": [
         {
           "alt": "Flaskpost homepage",
-          "src": "/flaskpost.webp",
+          "src": "/flaskpost.avif",
           "thumb": ""
         }
       ],
@@ -608,8 +608,8 @@
     }
   ],
   "about": {
-    "portrait": "/kiyarash.webp",
-    "signature": "/signature.webp",
+    "portrait": "/kiyarash.avif",
+    "signature": "/signature.avif",
     "tools": [
       [
         "Kotlin",
@@ -642,8 +642,8 @@
     },
     {
       "title": "Email",
-      "label": "farahanikiyarash@gmail.com",
-      "href": "mailto:farahanikiyarash@gmail.com"
+      "label": "0xkiyarash@proton.me",
+      "href": "mailto:0xkiyarash@proton.me"
     },
     {
       "title": "LinkedIn",
