@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run fetch-previews && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "fetch-previews": "npx tsx scripts/fetch-social-previews.ts"
