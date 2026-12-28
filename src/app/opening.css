@@ -1,0 +1,42 @@
+/* Keep connected scripts intact. Only the two words move independently. */
+.hero-name span { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Mesh at 0ms, then navigation, name, subtitle and actions. */
+  [data-opening] header nav {
+    animation: dock-in .46s .3s cubic-bezier(.2,.8,.25,1) backwards;
+  }
+
+  [data-opening] .hero-name span,
+  [data-opening] .home-subtitle,
+  [data-opening] .home-actions a {
+    animation: lift-in .56s cubic-bezier(.22,.75,.22,1) backwards;
+  }
+  [data-opening] .hero-name span { animation-delay: .62s; }
+  [data-opening] .hero-name span + span { animation-delay: .88s; }
+  [data-opening] .home-subtitle {
+    animation-delay: 1.24s;
+    animation-duration: .44s;
+  }
+  [data-opening] .home-actions a {
+    animation-delay: 1.56s;
+    animation-duration: .38s;
+  }
+  [data-opening] .home-actions a + a { animation-delay: 1.76s; }
+
+  [data-opening][data-wait-for-locale] :is(header nav, .hero-name span, .home-subtitle, .home-actions a) {
+    animation-play-state: paused;
+  }
+  html:not([data-opening]) .home-hero { animation: arrive .25s ease-out; }
+  header [role="menu"] { animation: dock-in .16s ease-out; }
+}
+
+@keyframes dock-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lift-in {
+  from { opacity: 0; translate: 0 clamp(12px, .22em, 32px); }
+  to { opacity: 1; translate: 0 0; }
+}

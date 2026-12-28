@@ -118,7 +118,7 @@ interface AuroraProps {
 export default function Aurora(props: AuroraProps) {
   const { colorStops = ['#5227FF', '#7cff67', '#5227FF'], amplitude = 1.0, blend = 0.5 } = props;
   const propsRef = useRef<AuroraProps>(props);
-  propsRef.current = props;
+  useEffect(() => { propsRef.current = props; }, [props]);
 
   const ctnDom = useRef<HTMLDivElement>(null);
 
@@ -129,7 +129,10 @@ export default function Aurora(props: AuroraProps) {
     const isMobile = window.matchMedia("(max-width: 768px)").matches || window.matchMedia("(pointer: coarse)").matches;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const canvas = document.createElement('canvas');
+    if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return;
     const renderer = new Renderer({
+      canvas,
       alpha: true,
       premultipliedAlpha: true,
       antialias: true
@@ -139,8 +142,6 @@ export default function Aurora(props: AuroraProps) {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.canvas.style.backgroundColor = 'transparent';
-
-    let program: Program | undefined;
 
     function resize() {
       if (!ctn) return;
@@ -163,7 +164,7 @@ export default function Aurora(props: AuroraProps) {
       return [c.r, c.g, c.b];
     });
 
-    program = new Program(gl, {
+    const program = new Program(gl, {
       vertex: VERT,
       fragment: FRAG,
       uniforms: {
