@@ -29,7 +29,7 @@ async function warmImages() {
   for (const [index, item] of cards.entries()) {
     const count = item.webPreview ? 3 : ["mono", "weather"].includes(item.layout) ? 2 : 1;
     const paths = item.images.slice(0, count).map(image => image.thumb || image.src);
-    if (item.slug === "artist") paths.push("/thumbs/artist-mobile.webp");
+    if (item.slug === "artist") paths.push("/thumbs/artist-mobile.avif");
     await batch(paths, index < 2 ? "high" : "low");
   }
   await batch([about.portrait, about.signature]);

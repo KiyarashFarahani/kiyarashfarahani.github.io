@@ -97,7 +97,7 @@ export function Artwork({
             />
           </div>
           {item.slug === "artist" && !hero && (
-            <IPhone app="artist" index={0} src="/thumbs/artist-mobile.webp" />
+            <IPhone app="artist" index={0} src="/thumbs/artist-mobile.avif" />
           )}
         </>
       )}

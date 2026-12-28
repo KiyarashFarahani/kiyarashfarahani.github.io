@@ -1,9 +1,10 @@
 // Run after replacing screenshots or adding translated copy. Requires fonttools with Brotli.
 import { execFileSync } from "node:child_process";
-import { mkdir, readFile, readdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const text = await readFile("src/data/site.json", "utf8") + "日本語 فارسی キヤラシュ・ファラハニ";
+const site = await readFile("src/data/site.json", "utf8");
+const text = site + "日本語 فارسی キヤラシュ・ファラハニ";
 for (const font of ["DelaGothicOne/DelaGothicOne-Regular", "NotoSansJP/NotoSansJP-Variable", "Vazirmatn/Vazirmatn"]) {
   const file = "public/fonts/" + font;
   execFileSync("pyftsubset", [file + ".ttf", "--flavor=woff2", "--output-file=" + file + ".woff2",
@@ -11,12 +12,16 @@ for (const font of ["DelaGothicOne/DelaGothicOne-Regular", "NotoSansJP/NotoSansJ
 }
 
 await mkdir("public/thumbs", { recursive: true });
-for (const name of await readdir("public/work")) {
-  if (!name.endsWith(".webp")) continue;
-  const phone = /^(mono|weather)/.test(name);
-  if (!phone && !/^(arsoun|animator|telegram-wrapped)/.test(name) && !name.endsWith("0.webp")) continue;
-  if (phone && name.endsWith("2.webp")) continue;
-  const width = phone ? 336 : /^(arsoun|animator|telegram-wrapped)/.test(name) ? 640 : 896;
-  await sharp("public/work/" + name).resize({width, withoutEnlargement: true})
-    .webp({quality: 82}).toFile("public/thumbs/" + name);
+for (const project of JSON.parse(site).projects) {
+  const phone = ["mono", "weather"].includes(project.layout);
+  const width = phone ? 336 : project.layout === "windows" ? 640 : 896;
+  for (const { src, thumb } of project.images) {
+    if (!thumb || !thumb.startsWith("/thumbs/")) continue;
+    const image = sharp("public" + src).resize({ width, withoutEnlargement: true });
+    if (thumb.endsWith(".avif")) {
+      await image.avif({ quality: 65, chromaSubsampling: "4:4:4" }).toFile("public" + thumb);
+    } else {
+      await image.webp({ quality: 82 }).toFile("public" + thumb);
+    }
+  }
 }
