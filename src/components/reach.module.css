@@ -64,6 +64,7 @@
   padding-bottom:3cqw;
   border-bottom:1px solid #163c3850;
   font:400 6.8cqw/1.2 var(--font-body);
+  font-variant-numeric: slashed-zero;
   overflow-wrap:anywhere;
   gap:8px;
 }
