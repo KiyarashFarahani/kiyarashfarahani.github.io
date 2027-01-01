@@ -1,0 +1,20 @@
+.strip {
+  --fade-width: min(5%, 28px);
+  --left-edge: black;
+  --right-edge: black;
+  mask-image: linear-gradient(
+    to right,
+    var(--left-edge),
+    black var(--fade-width),
+    black calc(100% - var(--fade-width)),
+    var(--right-edge)
+  );
+}
+
+.strip[data-edges*="left"] {
+  --left-edge: transparent;
+}
+
+.strip[data-edges*="right"] {
+  --right-edge: transparent;
+}
