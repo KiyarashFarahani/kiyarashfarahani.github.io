@@ -268,3 +268,27 @@ a[data-pending] {
 @keyframes nav-wait {
   to { background-color: rgb(255 255 255 / 10%); }
 }
+
+/* Keep the overlapping previews above the cover in both directions. */
+[data-morph] > div > div:nth-child(2) {
+  view-transition-name: preview-upper;
+}
+[data-morph] > div > div:nth-child(3) {
+  view-transition-name: preview-lower;
+}
+
+::view-transition-group(preview-upper),
+::view-transition-group(preview-lower) {
+  z-index: 3;
+  animation-duration: 540ms;
+}
+::view-transition-old(preview-upper),
+::view-transition-old(preview-lower) {
+  animation-duration: 180ms;
+}
+::view-transition-new(preview-upper),
+::view-transition-new(preview-lower) {
+  animation-delay: 180ms;
+  animation-duration: 240ms;
+  animation-fill-mode: both;
+}
