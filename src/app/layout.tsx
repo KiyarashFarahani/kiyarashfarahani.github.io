@@ -56,7 +56,7 @@ const delaGothicOne = localFont({
   weight: "400",
 });
 
-const localeScript = `(function(){try{var s;try{s=localStorage.getItem('velorah-locale')}catch(e){}var c=document.cookie.match(/(?:^|; )velorah-locale=(en|fa|ja)/);var l=c?c[1]:s;if(l!=='ja'&&l!=='fa'&&l!=='en'){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;l=tz==='Asia/Tehran'?'fa':'en'}catch(e){l='en'}}document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr'}catch(e){}})();
+const localeScript = `(function(){try{var s;try{s=localStorage.getItem('velorah-locale')}catch(e){}var c=document.cookie.match(/(?:^|; )velorah-locale=(en|fa|ja)/);var l=c?c[1]:s;if(l!=='ja'&&l!=='fa')l='en';document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr'}catch(e){}})();
 if (location.pathname === "/") {
   const root = document.documentElement;
   root.dataset.opening = "";
