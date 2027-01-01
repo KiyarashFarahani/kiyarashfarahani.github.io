@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { TechStack } from "./tech-stack";
 import { IPhone } from "./iphone";
 import "./project-cards.css";
@@ -10,6 +11,14 @@ import Link from "./route-link";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { cards, labels, type Work } from "@/data/work";
+
+// Start evaluating the detail chunk while the card is still interactive.
+// Next's route prefetch can cache the payload without executing its modules.
+function prepareDetail() {
+  void import("./project-detail").catch(() => {
+    // Navigation can retry a failed chunk load.
+  });
+}
 
 export function Artwork({
   item,
@@ -127,6 +136,12 @@ export function SelectedProjects() {
 
 export function ProjectsPage({ group }: { group?: string }) {
   const { dict, locale } = useLocale();
+  useEffect(() => {
+    if (!window.requestIdleCallback) return;
+    const task = window.requestIdleCallback(prepareDetail);
+    return () => window.cancelIdleCallback(task);
+  }, []);
+
   const selected = group === "other" ? "other" : "web";
   const visible = cards.filter((item) => item.group === selected);
 
@@ -199,6 +214,9 @@ export function ProjectsPage({ group }: { group?: string }) {
               ) : (
                 <Link
                   className="group tile-body"
+                  onPointerEnter={prepareDetail}
+                  onFocus={prepareDetail}
+                  onTouchStart={prepareDetail}
                   href={`/projects/${item.slug}`}
                 >
                   {content}

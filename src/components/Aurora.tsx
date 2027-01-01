@@ -186,7 +186,8 @@ export default function Aurora(props: AuroraProps) {
 
     const update = (t: number) => {
       animateId = requestAnimationFrame(update);
-      if (document.hidden) return;
+      // The route snapshots already contain the background.
+      if (document.hidden || document.documentElement.dataset.routing) return;
       const now = performance.now();
       if (now - lastFrame < frameInterval) return;
       lastFrame = now - ((now - lastFrame) % frameInterval);
